@@ -46,39 +46,41 @@ export default function App() {
     if ((cell & 0b0001) != 0) {
       out[3] = "W";
     }
-    return out.join("");
+    return out.join("") + `(int) ${cell}`;
   }
 
+  /**
+   * Update the text on top of the screen to show the hovered cell’s values
+   */
   const reportCell = useCallback((event: React.MouseEvent) => {
     if (mazeData === null) return;
 
     const {offsetX, offsetY} = event.nativeEvent;
     const newCellPos: [number, number] = [Math.floor(offsetX / 30), Math.floor(offsetY / 30)];
-    if (newCellPos[0] != cellMousePos[0] || newCellPos[1] != cellMousePos[1]) {
-      setCellMousePos(newCellPos);
-    }
-  }, [mazeData, cellMousePos]);
+    setCellMousePos(newCellPos);
+
+  }, [mazeData]);
 
 
-  //#region Sprite Helper image override
-  useEffect( () => {
-    // HACK: get a nice picture for the sprite drawing
-    upload({
-      meta: {format: "raw", width: 4, height: 4},
-      data: Uint8Array.from( new Array(32).fill(0b000).concat([
-          0b0000, 0b0001, 0b0010, 0b0011,
-          0b0100, 0b0101, 0b0110, 0b0111,
-          0b1000, 0b1001, 0b1010, 0b1011,
-          0b1100, 0b1101, 0b1110, 0b1111,
-          // 0,  1,  2,  3,
-          // 4,  5,  6,  7,
-          // 8,  9,  10, 11,
-          // 12, 13, 14, 15
-      ])
-      )
-    })
-  }, [])
-  //#endregion
+  // //#region Sprite Helper image override
+  // useEffect( () => {
+  //   // HACK: get a nice picture for the sprite drawing
+  //   upload({
+  //     meta: {format: "raw", width: 4, height: 4},
+  //     data: Uint8Array.from( new Array(32).fill(0b000).concat([
+  //         0b0000, 0b0001, 0b0010, 0b0011,
+  //         0b0100, 0b0101, 0b0110, 0b0111,
+  //         0b1000, 0b1001, 0b1010, 0b1011,
+  //         0b1100, 0b1101, 0b1110, 0b1111,
+  //         // 0,  1,  2,  3,
+  //         // 4,  5,  6,  7,
+  //         // 8,  9,  10, 11,
+  //         // 12, 13, 14, 15
+  //     ])
+  //     )
+  //   })
+  // }, [])
+  // //#endregion
 
   return (
     <div className="App">

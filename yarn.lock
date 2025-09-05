@@ -643,22 +643,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"codesandbox-template-vite@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "codesandbox-template-vite@workspace:."
-  dependencies:
-    "@types/react": "npm:^18.0.15"
-    "@types/react-dom": "npm:^18.0.6"
-    "@vitejs/plugin-react": "npm:^2.0.0"
-    react: "npm:^18.2.0"
-    react-dom: "npm:^18.2.0"
-    react-dropzone: "npm:^14.2.3"
-    typescript: "npm:^4.6.4"
-    vite: "npm:^3.0.0"
-    zustand: "npm:^5.0.8"
-  languageName: unknown
-  linkType: soft
-
 "color-convert@npm:^1.9.0":
   version: 1.9.3
   resolution: "color-convert@npm:1.9.3"
@@ -1311,6 +1295,22 @@ __metadata:
   checksum: 10c0/c40efb5e5296e7feb8e37155bde8eb70bc57d731b1f7d90e35a092fde403d7697c56fb49334d92d330d6f1ca29a98142036d6480a12681133a0a1453164cb2f0
   languageName: node
   linkType: hard
+
+"mazery@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "mazery@workspace:."
+  dependencies:
+    "@types/react": "npm:^18.0.15"
+    "@types/react-dom": "npm:^18.0.6"
+    "@vitejs/plugin-react": "npm:^2.0.0"
+    react: "npm:^18.2.0"
+    react-dom: "npm:^18.2.0"
+    react-dropzone: "npm:^14.2.3"
+    typescript: "npm:^4.6.4"
+    vite: "npm:^3.0.0"
+    zustand: "npm:^5.0.8"
+  languageName: unknown
+  linkType: soft
 
 "minimatch@npm:^9.0.4":
   version: 9.0.5
